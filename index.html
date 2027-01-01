@@ -7,10 +7,12 @@
 </head>
 <body>
 <header style=position:fixed;font-family:Arial,sans-serif>
-<h1 style=margin:0>Graph Viewerr</h1>
+<h1 style=margin:0>Graph Viewer</h1>
 <button style=position:absolute;right:0 onclick=render()>Generate</button>
 <textarea id=input rows=12 cols=45 style=white-space:pre;background:#fffc>
-
+digraph name {
+  alphabet -> {a b c "..."}
+}
 </textarea>
 <button style=display:block;width:50%;position:absolute onclick=download('graph.dot',dot)>Download DOT</button>
 <button style=display:block;width:50%;position:absolute;right:0 onclick=download('graph.svg',document.getElementById('graph').innerHTML)>Download SVG</button>
@@ -28,7 +30,7 @@ function render() {
   var warnings = "";
   // Process the input value and generate a new DOT
   dot = input.value;
-  if(dot === "") warnings += "Missing dot data";
+  if(dot.trim() === "") warnings += "Missing dot data";
   graphviz.renderDot(dot);
   if(warnings) alert(warnings);
   window.history.pushState({}, "", "?param=" + encodeURIComponent(input.value));
